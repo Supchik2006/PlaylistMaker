@@ -6,4 +6,6 @@
     <dimen name="layout_height">61dp</dimen>
     <dimen name="app_text_size_16">16sp</dimen>
     <dimen name="app_text_size_11">11sp</dimen>
+    <dimen name="app_text_size_19">19sp</dimen>
+    <dimen name="app_text_size_14">14sp</dimen>
 </resources>

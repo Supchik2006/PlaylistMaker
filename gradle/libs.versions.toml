@@ -11,10 +11,12 @@ activityKtx = "1.13.0"
 constraintlayout = "2.2.2"
 glideVersion = "5.0.0-rc01"
 githubGlide = "5.0.0-rc01"
+retrofit = "3.0.0"
 transform = "1.0.0-alpha02"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -26,6 +28,7 @@ androidx-constraintlayout = { group = "androidx.constraintlayout", name = "const
 github-glide = { group = "com.github.bumptech.glide", name = "glide", version = "5.0.10" }
 com-github-bumptech-glide-glide = { group = "com.github.bumptech.glide", name = "glide", version.ref = "githubGlide" }
 androidx-transform = { group = "androidx.appstate.transform", name = "transform", version.ref = "transform" }
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

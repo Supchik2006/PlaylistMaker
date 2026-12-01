@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -39,7 +40,9 @@
             android:hint="@string/search_hint_text"
             android:inputType="text"
             android:textColorHint="@color/app_grey"
-            android:fontFamily="@font/ys_display_regular" />
+            android:fontFamily="@font/ys_display_regular"
+            android:imeOptions="actionDone"
+            android:singleLine="true"/>
 
         <ImageView
             android:layout_width="16dp"
@@ -61,11 +64,58 @@
 
     </FrameLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/track_recyclerView"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingVertical="8dp" />
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/track_recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingVertical="8dp" />
+
+        <LinearLayout
+            android:id="@+id/placeholder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="86dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/placeholder_image"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/ic_not_found" />
+
+            <TextView
+                android:id="@+id/placeholder_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                style="@style/TextPlaceholder"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="@string/nothing_found" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/placeholder_button"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginTop="24dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="14dp"
+                android:text="@string/update"
+                android:textAllCaps="false"
+                style="@style/BottomUpdate"
+                android:visibility="gone"
+                app:cornerRadius="54dp"
+                app:elevation="0dp" />
+        </LinearLayout>
+
+    </FrameLayout>
 
 </LinearLayout>
