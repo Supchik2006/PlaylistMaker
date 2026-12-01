@@ -35,6 +35,19 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="BottomUpdate">
+        <item name="android:fontFamily">@font/ys_display_medium</item>
+        <item name="android:textColor">@color/app_white</item>
+        <item name="android:textSize">@dimen/app_text_size_14</item>
+        <item name="android:backgroundTint">@color/app_black</item>
+    </style>
+
+    <style name="TextPlaceholder">
+        <item name="android:textColor">@color/app_black</item>
+        <item name="android:textSize">@dimen/app_text_size_19</item>
+        <item name="android:fontFamily">@font/ys_display_medium</item>
+    </style>
+
     <style name="IconBack">
         <item name="android:src">@drawable/ic_arrow_back</item>
     </style>

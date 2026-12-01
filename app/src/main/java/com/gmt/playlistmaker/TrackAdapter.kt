@@ -12,6 +12,8 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.Adapter
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 
 class TrackAdapter(private val tracks: List<Track>): Adapter<TrackViewHolder>(){
@@ -43,7 +45,7 @@ class TrackViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
 
         tvTitle.text = track.trackName
         tvArtist.text = track.artistName
-        tvTime.text = track.trackTime
+        tvTime.text = SimpleDateFormat("mm:ss", Locale.getDefault()).format(track.trackTimeMillis)
     }
 
     fun dpToPx(dp: Float, context: Context): Int {
