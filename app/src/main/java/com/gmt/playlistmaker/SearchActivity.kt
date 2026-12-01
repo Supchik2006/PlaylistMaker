@@ -23,7 +23,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 class SearchActivity : AppCompatActivity() {
     private var searchText = ""
-    val tracks = ArrayList<Track>()
+    private val tracks = ArrayList<Track>()
 
     private lateinit var etSearch: EditText
     private val trackBaseUrl = "https://itunes.apple.com"
@@ -60,14 +60,16 @@ class SearchActivity : AppCompatActivity() {
             etSearch.setText("")
             tracks.clear()
             adapter.notifyDataSetChanged()
+            placeholder.isVisible = false
             val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
             imm.hideSoftInputFromWindow(etSearch.windowToken, 0)
         }
 
         etSearch.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
-                searchTrack()
-
+                if (etSearch.text.isNotBlank()){
+                    searchTrack()
+                }
             }
             false
         }
