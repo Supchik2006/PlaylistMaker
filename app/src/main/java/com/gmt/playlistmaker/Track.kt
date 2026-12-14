@@ -1,4 +1,4 @@
 package com.gmt.playlistmaker
 
-data class Track(val trackName: String, val artistName: String,
+data class Track(val trackId: String, val trackName: String, val artistName: String,
                  val trackTimeMillis: Long, val artworkUrl100: String)

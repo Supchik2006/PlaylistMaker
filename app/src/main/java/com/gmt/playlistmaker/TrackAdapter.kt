@@ -16,7 +16,7 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 
-class TrackAdapter(private val tracks: List<Track>): Adapter<TrackViewHolder>(){
+class TrackAdapter(private val tracks: List<Track>,  private val onItemClick: (Track) -> Unit): Adapter<TrackViewHolder>(){
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -26,7 +26,9 @@ class TrackAdapter(private val tracks: List<Track>): Adapter<TrackViewHolder>(){
     }
 
     override fun onBindViewHolder(holder: TrackViewHolder, position: Int) {
-        holder.bind(tracks[position])
+        val track = tracks[position]
+        holder.bind(track)
+        holder.itemView.setOnClickListener { onItemClick(track) }
     }
 
     override fun getItemCount() = tracks.size
