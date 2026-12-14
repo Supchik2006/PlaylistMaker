@@ -5,14 +5,14 @@ import com.google.gson.Gson
 import androidx.core.content.edit
 
 class SearchHistory(private val sharedPreferences: SharedPreferences) {
-
+    val gson = Gson()
     fun getHistory(): MutableList<Track> {
         val json = sharedPreferences.getString(TRACK_KEY, null) ?: return mutableListOf()
-        return Gson().fromJson(json, Array<Track>::class.java).toMutableList()
+        return gson.fromJson(json, Array<Track>::class.java).toMutableList()
     }
 
     fun writeTrackToHistory(tracks: ArrayList<Track>) {
-        val json = Gson().toJson(tracks)
+        val json = gson.toJson(tracks)
         sharedPreferences.edit {
             putString(TRACK_KEY, json)
         }

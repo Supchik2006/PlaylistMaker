@@ -124,9 +124,8 @@ class SearchActivity : AppCompatActivity() {
 
         placeholderButton.setOnClickListener { searchTrack() }
 
-        etSearch.setOnFocusChangeListener{ _, hasFocus ->
-            historyLinearLayout.visibility = if (historyTracks.isNotEmpty()
-                && hasFocus && etSearch.text.isEmpty()) View.VISIBLE else View.GONE
+        etSearch.setOnFocusChangeListener{ _, _ ->
+            updateHistoryVisibility()
         }
 
         etSearch.addTextChangedListener(object: TextWatcher {
@@ -149,8 +148,7 @@ class SearchActivity : AppCompatActivity() {
                 p2: Int,
                 p3: Int
             ) {
-                historyLinearLayout.visibility = if (historyTracks.isNotEmpty()
-                    && etSearch.hasFocus() && p0?.isEmpty() == true) View.VISIBLE else View.GONE
+               updateHistoryVisibility()
             }
 
         })
@@ -226,6 +224,14 @@ class SearchActivity : AppCompatActivity() {
             }
         }
     }
+
+    private fun updateHistoryVisibility() {
+        val shouldShow = historyTracks.isNotEmpty() &&
+                etSearch.hasFocus() &&
+                etSearch.text.isEmpty()
+        historyLinearLayout.visibility = if (shouldShow) View.VISIBLE else View.GONE
+    }
+
     private enum class State { CONTENT, NOTHING_FOUND, NO_INTERNET }
 
     companion object {
