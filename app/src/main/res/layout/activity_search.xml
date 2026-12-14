@@ -42,7 +42,8 @@
             android:textColorHint="@color/app_grey"
             android:fontFamily="@font/ys_display_regular"
             android:imeOptions="actionDone"
-            android:singleLine="true"/>
+            android:singleLine="true"
+            android:textColor="@color/app_black"/>
 
         <ImageView
             android:layout_width="16dp"
@@ -112,6 +113,47 @@
                 android:textAllCaps="false"
                 style="@style/BottomUpdate"
                 android:visibility="gone"
+                app:cornerRadius="54dp"
+                app:elevation="0dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/history"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView
+                android:id="@+id/history_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                style="@style/TextPlaceholder"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="@string/text_history" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/history_recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:paddingVertical="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/history_button"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginTop="24dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="14dp"
+                android:text="@string/clear_history"
+                android:textAllCaps="false"
+                style="@style/BottomUpdate"
                 app:cornerRadius="54dp"
                 app:elevation="0dp" />
         </LinearLayout>
