@@ -51,4 +51,25 @@
         <item name="android:background">@color/app_black</item>
     </style>
 
+    <style name="InfoValue">
+        <item name="android:textSize">13sp</item>
+        <item name="android:gravity">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="fontFamily">@font/ys_display_regular</item>
+        <item name="android:textColor">@color/app_white</item>
+    </style>
+
+    <style name="SongHeader">
+        <item name="android:fontFamily">@font/ys_display_medium</item>
+        <item name="android:textColor">@color/app_white</item>
+        <item name="android:textSize">@dimen/app_text_size_22</item>
+    </style>
+
+    <style name="ArtistAndProgressHeader">
+        <item name="android:fontFamily">@font/ys_display_medium</item>
+        <item name="android:textColor">@color/app_white</item>
+        <item name="android:textSize">@dimen/app_text_size_14</item>
+    </style>
+
 </resources>
