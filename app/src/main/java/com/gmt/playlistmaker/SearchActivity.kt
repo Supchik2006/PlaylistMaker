@@ -98,13 +98,16 @@ class SearchActivity : AppCompatActivity() {
             false
         }
         historyTracks.addAll(searchHistory.getHistory())
-        historyAdapter = TrackAdapter(historyTracks){}
+        historyAdapter = TrackAdapter(historyTracks){ track ->
+            openPlayer(track)
+        }
 
         adapter = TrackAdapter(tracks) { track ->
             searchHistory.addTrackToHistory(track)
             historyTracks.clear()
             historyTracks.addAll(searchHistory.getHistory())
             historyAdapter.notifyDataSetChanged()
+            openPlayer(track)
         }
 
         trackRecycler.layoutManager = LinearLayoutManager(this)
@@ -164,6 +167,10 @@ class SearchActivity : AppCompatActivity() {
         super.onRestoreInstanceState(savedInstanceState)
         val value = savedInstanceState.getString(SEARCH_TEXT_KEY)
         etSearch.setText(value)
+    }
+
+    private fun openPlayer(track: Track) {
+        startActivity(PlayerActivity.newIntent(this, track))
     }
 
     private fun hideKeyboard() {

@@ -20,4 +20,16 @@
         <item name="android:layout_centerVertical">true</item>
     </style>
 
+
+    <style name="PlayerCoverShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="InfoLabel">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">#AEAFB4</item>
+        <item name="fontFamily">@font/ys_display_regular</item>
+    </style>
+
 </resources>

@@ -8,4 +8,5 @@
     <color name="app_grey">#AEAFB4</color>
     <color name="app_light_grey">#E6E8EB</color>
     <color name="img_black">#1A1B22</color>
+    <color name="outline_black">#1A1B22</color>
 </resources>
