@@ -28,6 +28,7 @@
 
     <style name="InfoLabel">
         <item name="android:textSize">13sp</item>
+        <item name="android:textColor">#AEAFB4</item>
         <item name="fontFamily">@font/ys_display_regular</item>
     </style>
 
